@@ -92,15 +92,11 @@ def pandera_schema_errors_handler(
             df_error = parse_schema_error(schema_error, idx_columns)
             errors.append(df_error)
             if df_error.level == ErrorLevel.CRITICAL:
-                logger.warning(
-                    'Critical error found, stopping further error processing'
-                )
+                logger.warning('Critical error found, stopping further error processing')
                 break
 
     else:
-        df_error = parse_schema_error(
-            err, idx_columns, error_level=ErrorLevel.CRITICAL.value
-        )
+        df_error = parse_schema_error(err, idx_columns, error_level=ErrorLevel.CRITICAL.value)
         errors.append(df_error)
 
     err_report = ErrorReportSchema(
@@ -123,23 +119,16 @@ def parse_schema_error(
 
     match reason_code:
         case pa.errors.SchemaErrorReason.SERIES_CONTAINS_NULLS:
-            message = (
-                'Column under validation must not contain missing values.'  # noqa: E501
-            )
+            message = 'Column under validation must not contain missing values.'  # noqa: E501
+            error_level = ErrorLevel.WARNING.value
         case pa.errors.SchemaErrorReason.COLUMN_NOT_IN_DATAFRAME:
             message = 'Column under validation must not be missing.'
         case pa.errors.SchemaErrorReason.SERIES_CONTAINS_DUPLICATES:
-            message = (
-                'Column under validation must not contain duplicate values.'  # noqa: E501
-            )
+            message = 'Column under validation must not contain duplicate values.'  # noqa: E501
         case pa.errors.SchemaErrorReason.DUPLICATES:
-            message = (
-                'Column under validation must not contain duplicate values.'  # noqa: E501
-            )
+            message = 'Column under validation must not contain duplicate values.'  # noqa: E501
         case pa.errors.SchemaErrorReason.CHECK_ERROR:
-            message = (
-                f'Error while executing check: {schema_error.check.title}.'  # noqa: E501
-            )
+            message = f'Error while executing check: {schema_error.check.title}.'  # noqa: E501
         case _:
             message = message_handler(schema_error)
 
@@ -149,9 +138,7 @@ def parse_schema_error(
         level=getattr(schema_error.check, 'name', error_level),
         title=' '.join(
             (
-                schema_error.check.title
-                if isinstance(schema_error.check.title, str)
-                else schema_error.check.title()
+                schema_error.check.title if isinstance(schema_error.check.title, str) else schema_error.check.title()
             ).split('_')
         ),
         column_names=(
