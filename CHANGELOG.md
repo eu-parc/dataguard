@@ -6,6 +6,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-16
+
+### Changed
+
+- Validation errors for missing values in non-nullable columns
+  (`SERIES_CONTAINS_NULLS`) are now reported with `warning` level instead of
+  `error`.
+
 ## [0.7.0] - 2026-11-05
 
 This release adds Python 3.15 support, drops Python 3.10, and moves to
@@ -61,6 +69,7 @@ dependencies, CI, and documentation without changing the public runtime API.
 - Updated the README with installation, development, documentation, and
   release-history links.
 
-[Unreleased]: https://github.com/eu-parc/dataguard/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/eu-parc/dataguard/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/eu-parc/dataguard/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/eu-parc/dataguard/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/eu-parc/dataguard/compare/v0.6.0...v0.6.1

@@ -85,7 +85,7 @@ collected to the `ErrorCollector` under the hood.
 #            {
 #               "type": "SchemaErrorReason.SERIES_CONTAINS_NULLS",
 #               "message": "non-nullable column 'age' contains null values",
-#               "level": "error",
+#               "level": "warning",
 #               "title": "Not_Nullable",
 #               "traceback": null
 #            },

@@ -3,7 +3,7 @@
 ||AS IS||||TO BE||||
 |---|---|---|---|---|---|---|---|---|
 |**type**|**message**|**title**|**examples**||**message**|**title**|**examples**||
-|SchemaErrorReason.SERIES_CONTAINS_NULLS|non-nullable column '\<col name>\' contains null values|Not_Nullable|||Column under validation must not contain missing values|Not Nullable||*
+|SchemaErrorReason.SERIES_CONTAINS_NULLS|non-nullable column '\<col name>\' contains null values|Not_Nullable|||Column under validation must not contain missing values (reported with `warning` level)|Not Nullable||*
 |SchemaErrorReason.COLUMN_NOT_IN_DATAFRAME|column '\<col name>\' not in dataframe\nnaive plan: (run LazyFrame.explain(optimized=True) to see the optimized plan)...|Column_In_Dataframe|||Column under validation must not be missing.|Missing Column||*|
 |SchemaErrorReason.SERIES_CONTAINS_DUPLICATES|column '\<col name>\' not unique:\nshape: (2, 1)\n┌──────┐\n│ col1 │\n│ ---  │\n│ str  │\n╞══════╡...|Field_Uniqueness|||Column under validation must not contain duplicate values.|Uniqueness||*|
 |SchemaErrorReason.CHECK_ERROR|ColumnNotFoundError("unable to find column "col2"; valid columns: ["col1"]\n\nResolved plan until failure...|Any|||Error while executing check: '\<check title>\'|Check Error||**|
