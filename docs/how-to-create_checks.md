@@ -68,7 +68,7 @@ Let's perform the same check we did before for the `age` column but combine the 
 #            {
 #               "type": "SchemaErrorReason.SERIES_CONTAINS_NULLS",
 #               "message": "non-nullable column 'age' contains null values",
-#               "level": "error",
+#               "level": "warning",
 #               "title": "Not_Nullable",
 #               "traceback": null
 #            },
@@ -144,7 +144,7 @@ Let's use the above function to perform the same check we did before for the `ag
 #            {
 #               "type": "SchemaErrorReason.SERIES_CONTAINS_NULLS",
 #               "message": "non-nullable column 'age' contains null values",
-#               "level": "error",
+#               "level": "warning",
 #               "title": "Not_Nullable",
 #               "traceback": null
 #            },

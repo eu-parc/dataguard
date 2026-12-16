@@ -123,6 +123,7 @@ def parse_schema_error(
 
     match reason_code:
         case pa.errors.SchemaErrorReason.SERIES_CONTAINS_NULLS:
+            error_level = ErrorLevel.WARNING.value
             message = (
                 'Column under validation must not contain missing values.'  # noqa: E501
             )

@@ -2,6 +2,7 @@ import logging
 import pytest
 import polars as pl
 from pydantic import ValidationError
+from dataguard.core.utils.enums import ErrorLevel
 from dataguard.error_report.error_collector import ErrorCollector
 
 import pandera.polars as pa
@@ -68,3 +69,23 @@ def test_error_handler_lazy_false_raises():
     with pytest.raises(pl.exceptions.PolarsError):
         error_handler(err, err_level="critical", lazy=False, logger=logger)
 
+
+def test_parse_schema_error_series_contains_nulls_is_warning():
+    schema = pa.DataFrameSchema({'a': pa.Column(pl.Int64, nullable=False)})
+    df = pl.DataFrame({'a': [1, None, 3]})
+
+    with pytest.raises(pa.errors.SchemaErrors) as exc_info:
+        schema.validate(df, lazy=True)
+
+    schema_error = exc_info.value.schema_errors[0]
+    assert (
+        schema_error.reason_code
+        == pa.errors.SchemaErrorReason.SERIES_CONTAINS_NULLS
+    )
+
+    result = parse_schema_error(schema_error, idx_columns=[])
+
+    assert result.level == ErrorLevel.WARNING
+    assert result.message == (
+        'Column under validation must not contain missing values.'
+    )
