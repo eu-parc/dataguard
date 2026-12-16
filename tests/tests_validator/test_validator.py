@@ -247,7 +247,7 @@ def test_validator_before_pandera_validation(
         {
         'len_error_reports': 1,
         'total_errors': [1],
-        'error_levels': ['ERROR'],
+        'error_levels': ['WARNING'],
         'error_types': ['SchemaErrorReason.SERIES_CONTAINS_NULLS'],
         'len_exceptions': 0,
         'exception_levels': [],
@@ -359,7 +359,7 @@ def test_validator_before_pandera_validation(
         {
         'len_error_reports': 1,
         'total_errors': [2],
-        'error_levels': ['ERROR', 'ERROR'],
+        'error_levels': ['WARNING', 'ERROR'],
         'error_types': [
             'SchemaErrorReason.SERIES_CONTAINS_NULLS',
             'SchemaErrorReason.SERIES_CONTAINS_DUPLICATES',
@@ -396,7 +396,7 @@ def test_validator_before_pandera_validation(
         {
         'len_error_reports': 1,
         'total_errors': [3],
-        'error_levels': ['ERROR', 'ERROR', 'WARNING'],  
+        'error_levels': ['WARNING', 'ERROR', 'WARNING'],  
         'error_types': [
             'SchemaErrorReason.SERIES_CONTAINS_NULLS',
             'SchemaErrorReason.SERIES_CONTAINS_DUPLICATES',
@@ -434,7 +434,7 @@ def test_validator_before_pandera_validation(
         {
         'len_error_reports': 1,
         'total_errors': [3],
-        'error_levels': ['ERROR', 'ERROR', 'WARNING'],  
+        'error_levels': ['WARNING', 'ERROR', 'WARNING'],  
         'error_types': [
             'SchemaErrorReason.SERIES_CONTAINS_NULLS',
             'SchemaErrorReason.SERIES_CONTAINS_DUPLICATES',
@@ -480,7 +480,7 @@ def test_validator_before_pandera_validation(
         {
         'len_error_reports': 1,
         'total_errors': [2],
-        'error_levels': ['ERROR', 'ERROR'],
+        'error_levels': ['WARNING', 'ERROR'],
         'error_types': [
             'SchemaErrorReason.SERIES_CONTAINS_NULLS',
             'SchemaErrorReason.DATAFRAME_CHECK',
@@ -766,7 +766,7 @@ def test_validator_before_pandera_validation(
         {
         'len_error_reports': 1,
         'total_errors': [3],
-        'error_levels': ['ERROR', 'ERROR', 'CRITICAL'],  
+        'error_levels': ['WARNING', 'ERROR', 'CRITICAL'],  
         'error_types': [
             'SchemaErrorReason.SERIES_CONTAINS_NULLS',
             'SchemaErrorReason.SERIES_CONTAINS_DUPLICATES',
@@ -828,7 +828,7 @@ def test_validator_custom_function(
     assert error_collector is not None
     assert len(error_collector.get_errors().error_reports) == 1
     assert [report.total_errors for report in error_collector.get_errors().error_reports] == [2]
-    assert [error.level.name for report in error_collector.get_errors().error_reports for error in report.errors] == ['ERROR', 'ERROR']
+    assert [error.level.name for report in error_collector.get_errors().error_reports for error in report.errors] == ['WARNING', 'ERROR']
     assert [error.type for report in error_collector.get_errors().error_reports for error in report.errors] == ['SchemaErrorReason.SERIES_CONTAINS_NULLS', 'SchemaErrorReason.DATAFRAME_CHECK']
     assert len(error_collector.get_errors().exceptions) == 0
     assert [exception.level.name for exception in error_collector.get_errors().exceptions] == []
